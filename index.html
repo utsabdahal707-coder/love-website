@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Our Memories ❤️</title>
+
+<style>
+
+body{
+    text-align:center;
+    font-family:Arial;
+    background:#fce4ec;
+    overflow:hidden;
+}
+
+/* HEARTS */
+.heart{
+    position:absolute;
+    top:-50px;
+    font-size:30px;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+}
+
+/* COUNTDOWN */
+#countdown{
+    font-size:80px;
+    color:red;
+    margin-top:150px;
+}
+
+/* PHOTO SECTION */
+#photoSection{
+    display:none;
+}
+
+img{
+    width:300px;
+    border-radius:10px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    margin-top:20px;
+}
+
+#message{
+    font-size:30px;
+    color:red;
+    display:none;
+    margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="animation">
+    <div id="countdown">3</div>
+</div>
+
+<div id="photoSection">
+
+<h1>Our Memories ❤️</h1>
+
+<img id="photo" src="Photo1.jpeg">
+
+<div id="message">I Love You Forever ❤️</div>
+
+<br><br>
+
+<button onclick="nextPhoto()">Next</button>
+
+</div>
+
+<script>
+
+/* HEART ANIMATION */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },4000);
+}
+
+setInterval(createHeart,200);
+
+/* COUNTDOWN */
+let count = 3;
+let countdown = document.getElementById("countdown");
+
+let timer = setInterval(()=>{
+    count--;
+    if(count > 0){
+        countdown.innerHTML = count;
+    }else{
+        clearInterval(timer);
+        document.getElementById("animation").style.display="none";
+        document.getElementById("photoSection").style.display="block";
+    }
+},1000);
+
+
+/* PHOTO SLIDER */
+
+let photos = [
+"Photo1.jpeg",
+"Photo2.jpeg",
+"Photo3.jpeg",
+"Photo4.jpeg",
+"Photo5.jpeg",
+"Photo6.jpeg"
+];
+
+let index = 0;
+
+function nextPhoto(){
+
+    index++;
+
+    if(index < photos.length){
+        document.getElementById("photo").src = photos[index];
+    } 
+    else {
+        document.getElementById("photo").style.display = "none";
+        document.getElementById("message").style.display = "block";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
